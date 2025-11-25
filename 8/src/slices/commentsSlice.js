@@ -14,7 +14,25 @@ const commentsSlice = createSlice({
     addComment: commentsAdapter.addOne,
   },
   // BEGIN (write your solution here)
+  extraReducers: (builder) => {
+    // Удаляем комментарии автора при удалении пользователя
+    builder.addCase(usersActions.removeUser, (state, action) => {
+      const userId = action.payload;
+      const remainingComments = Object.values(state.entities).filter(
+        (comment) => comment.author !== userId
+      );
+      commentsAdapter.setAll(state, remainingComments);
+    });
 
+    // Удаляем комментарии поста при удалении поста
+    builder.addCase(postsActions.removePost, (state, action) => {
+      const post = action.payload;
+      const remainingComments = Object.values(state.entities).filter(
+        (comment) => !post.comments.includes(comment.id)
+      );
+      commentsAdapter.setAll(state, remainingComments);
+    });
+  }
   // END
 });
 

@@ -1,18 +1,23 @@
+// BEGIN
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  posts: [],
+  comments: [],
 };
 
-const postsSlice = createSlice({
-  name: "posts",
+const commentsSlice = createSlice({
+  name: "comments",
   initialState,
   reducers: {
-    setPosts(state, { payload }) {
-      state.posts = payload;
+    setComments(state, { payload }) {
+      state.comments = payload;
+    },
+    addComment(state, { payload }) {
+      state.comments.push(payload);
     },
   },
 });
 
-export const { actions } = postsSlice;
-export default postsSlice.reducer;
+export const { actions } = commentsSlice;
+export default commentsSlice.reducer;
+// END
